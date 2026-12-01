@@ -18,7 +18,7 @@ public abstract class Tile {
         }
     }
 
-    private Tile(int coordinate) {
+    private Tile(final int coordinate) {
         this.coordinate = coordinate;
     }
     
@@ -28,7 +28,7 @@ public abstract class Tile {
 
         final HashMap<Integer, emptyTile> emptyTileMap = new HashMap<>();
 
-        for (int i = 0; i < 64; i++) {
+        for (int i = 0; i < BoardUtils.NUM_TILES; i++) {
             emptyTileMap.put(i, new emptyTile(i));
         }
 
