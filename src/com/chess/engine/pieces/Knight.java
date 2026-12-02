@@ -15,7 +15,7 @@ import java.util.List;
 
 public class  Knight extends Piece {
 
-    public static int[] moveCoordinates = {-17, -15, -10, -6, 6, 10, 15, 17};
+    private final static int[] moveCoordinates = {-17, -15, -10, -6, 6, 10, 15, 17};
 
     Knight(final int piecePosition, final Alliance pieceAlliance) {
         super(piecePosition, pieceAlliance);
@@ -50,7 +50,7 @@ public class  Knight extends Piece {
                     final Piece destinationPiece = destinationTile.getPiece();
                     final Alliance destinationPieceAlliance = destinationPiece.getPieceAlliance();
 
-                    if(this.pieceAlliance == destinationPieceAlliance) {
+                    if(this.pieceAlliance != destinationPieceAlliance) {
                         legalMoves.add(new AttackMove(board, this, destinationCoordinate, destinationPiece));
                     }
 
