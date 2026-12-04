@@ -17,7 +17,7 @@ public class Bishop extends Piece {
 
     private final static int[] moveCoordinates = {-9, -7, 7, 9};
 
-    Bishop(final int piecePosition, final Alliance pieceAlliance) {
+    public Bishop(final int piecePosition, final Alliance pieceAlliance) {
         super(piecePosition, pieceAlliance);
     }
 
