@@ -63,4 +63,9 @@ public class King extends Piece {
         return BoardUtils.EIGHTH_COLUMN[piecePosition] && ((offset == -7) || (offset == 9) || (offset == 1));
     }
 
+    @Override
+    public String toString() {
+        return PieceType.KING.toString();
+    }
+
 }

@@ -28,4 +28,30 @@ public abstract class Piece {
     protected boolean isFirstMove() {
         return this.isFirstMove;
     }
+
+    public int getPiecePosition() {
+        return this.piecePosition;
+    }
+
+    public enum PieceType {
+        PAWN("P"),
+        ROOK("R"),
+        KNIGHT("N"),
+        BISHOP("B"),
+        QUEEN("Q"),
+        KING("K");
+
+        private String pieceName;
+
+        PieceType(final String pieceName) {
+            this.pieceName = pieceName;
+        }
+
+        @Override
+        public String toString() {
+            return this.pieceName;
+        }
+
+    }
+
 }

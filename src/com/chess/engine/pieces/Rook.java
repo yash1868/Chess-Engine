@@ -73,4 +73,9 @@ public class Rook extends Piece {
         return BoardUtils.EIGHTH_COLUMN[destinationCoordinate] && (offset == 1);
     }
 
+    @Override
+    public String toString() {
+        return PieceType.ROOK.toString();
+    }
+
 }

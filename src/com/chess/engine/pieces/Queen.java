@@ -71,4 +71,10 @@ public class Queen extends Piece {
     private static boolean isEighthColumnCase(final int piecePosition, final int offset) {
         return BoardUtils.EIGHTH_COLUMN[piecePosition] && ((offset == -7) || (offset == 9) || (offset == 1));
     }
+
+    @Override
+    public String toString() {
+        return PieceType.QUEEN.toString();
+    }
+
 }

@@ -73,4 +73,9 @@ public class Bishop extends Piece {
         return BoardUtils.EIGHTH_COLUMN[piecePosition] && ((offset == -7) || (offset == 9));
     }
 
+    @Override
+    public String toString() {
+        return PieceType.BISHOP.toString();
+    }
+
 }

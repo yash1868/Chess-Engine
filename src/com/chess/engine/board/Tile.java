@@ -4,6 +4,7 @@ import com.chess.engine.pieces.Piece;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public abstract class Tile {
@@ -53,6 +54,12 @@ public abstract class Tile {
         public Piece getPiece() {
             return null;
         }
+
+        @Override
+        public String toString() {
+            return "-";
+        }
+
     }
 
     public static final class occupiedTile extends Tile {
@@ -73,5 +80,12 @@ public abstract class Tile {
         public Piece getPiece() {
             return this.pieceOnTile;
         }
+
+        @Override
+        public String toString() {
+            return getPiece().getPieceAlliance().isBlack() ? getPiece().toString().toLowerCase(Locale.ROOT) :
+                    getPiece().toString();
+        }
+
     }
 }
