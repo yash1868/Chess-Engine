@@ -2,6 +2,9 @@ package com.chess.engine.board;
 
 import com.chess.engine.Alliance;
 import com.chess.engine.pieces.*;
+import com.chess.engine.player.BlackPlayer;
+import com.chess.engine.player.Player;
+import com.chess.engine.player.WhitePlayer;
 
 import java.util.*;
 
@@ -10,6 +13,8 @@ public class Board {
     private final List <Tile> gameBoard;
     private final Collection <Piece> whitePieces;
     private final Collection <Piece> blackPieces;
+    private final WhitePlayer whitePlayer;
+    private final BlackPlayer blackPlayer;
 
     private Board(Builder builder) {
         this.gameBoard = createGameBoard(builder);
@@ -18,6 +23,9 @@ public class Board {
 
         final Collection <Move> whiteStandardLegalMoves = calculateLegalMoves(whitePieces);
         final Collection <Move> blackStandardLegalMoves = calculateLegalMoves(blackPieces);
+
+        this.whitePlayer = new WhitePlayer(this, whiteStandardLegalMoves, blackStandardLegalMoves);
+        this.blackPlayer = new BlackPlayer(this, whiteStandardLegalMoves, blackStandardLegalMoves);
     }
 
     private static Collection<Piece> calculateActivePieces(final List<Tile> gameBoard, final Alliance alliance) {
@@ -124,6 +132,22 @@ public class Board {
 
     public Tile getTile(final int Coordinate) {
         return gameBoard.get(Coordinate);
+    }
+
+    public Collection<Piece> getBlackPieces() {
+        return this.blackPieces;
+    }
+
+    public Collection<Piece> getWhitePieces() {
+        return this.whitePieces;
+    }
+
+    public Player whitePlayer() {
+        return this.blackPlayer;
+    }
+
+    public Player blackPlayer() {
+        return this.whitePlayer;
     }
 
     public static class Builder {
